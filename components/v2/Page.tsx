@@ -1,20 +1,31 @@
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "@/components/Icons";
+import { getAsset } from "@/lib/assets";
+import { projects } from "@/lib/projects";
 import { pageLinks, site } from "@/lib/site";
 import { V2Shell } from "./Shell";
-import { Wordmark } from "./Wordmark";
+import { TrailWordmark } from "./TrailWordmark";
 
 async function currentYear() {
   "use cache";
   return new Date().getFullYear();
 }
 
+// Pictures for the footer name's hover trail: the tall mockups of the first
+// projects, as small optimised copies.
+const trail = projects
+  .map((p) => getAsset(p.cover)?.tall)
+  .filter((src): src is string => Boolean(src))
+  .slice(0, 14)
+  .map((src) => getImageProps({ src, width: 320, height: 351, quality: 70, alt: "" }).props.src);
+
 /** The end of every page: the name edge to edge, then links and the small print. */
 async function SiteFooter() {
   const year = await currentYear();
   return (
     <footer className="mt-24 pb-4 lg:mt-32">
-      <Wordmark />
+      <TrailWordmark images={trail} />
       <div className="mt-10 grid gap-8 border-t border-black/15 pt-8 text-[0.9375rem] md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="v2-display max-w-[16ch] text-[clamp(1.5rem,2.4vw,2rem)] font-medium leading-[1.1] tracking-[-0.015em]">
