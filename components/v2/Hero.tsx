@@ -116,10 +116,11 @@ export function V2Hero({ projects, experience }: { projects: string; experience:
         <Wordmark />
       </div>
 
-      {/* Fixed portrait (hidden while the page is dark); three layers so the intro, scroll and dark fades never fight. */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[1] flex justify-center transition-opacity duration-700 [[data-dark=true]_&]:opacity-0" aria-hidden>
+      {/* Fixed portrait (hidden while the page is dark); three layers so the intro, scroll and dark fades never fight.
+          On phones it is half height, sits under the name and fades out at the bottom, so the face stays clear of the headline. */}
+      <div className="pointer-events-none fixed inset-x-0 top-[11svh] z-[1] flex justify-center md:top-auto md:bottom-0 transition-opacity duration-700 [[data-dark=true]_&]:opacity-0" aria-hidden>
         <div ref={intro} data-intro className="origin-bottom">
-          <div ref={portrait} className="relative aspect-[1340/1080] h-[92svh] origin-bottom md:h-[86svh] lg:h-[97svh]">
+          <div ref={portrait} className="relative aspect-[1340/1080] h-[46svh] origin-bottom [mask-image:linear-gradient(to_bottom,#000_70%,transparent)] md:h-[86svh] md:[mask-image:none] lg:h-[97svh]">
             <Image src="/images/portrait-color.webp" alt="" fill preload sizes="121svh" className="object-contain object-bottom" />
           </div>
         </div>
@@ -149,7 +150,7 @@ export function V2Hero({ projects, experience }: { projects: string; experience:
           </ul>
         </nav>
 
-        {/* Stat cards, left of the headline. */}
+        {/* Stat cards, left of the headline. On phones the years card sits beside the face. */}
         <div data-card data-intro className="v2-frost absolute left-[17.8%] top-[66%] hidden w-[13.4rem] items-center gap-3 p-5 lg:flex">
           <span className="grid size-12 shrink-0 place-items-center rounded-md bg-black text-white">
             <CodeIcon size={24} />
@@ -160,13 +161,13 @@ export function V2Hero({ projects, experience }: { projects: string; experience:
             Projects
           </span>
         </div>
-        <div data-card data-intro className="v2-frost absolute right-3 top-[51.5%] w-[7.2rem] p-3.5 text-center md:right-5 lg:left-[20.9%] lg:right-auto lg:top-[80%] lg:w-[8.8rem] lg:p-5">
-          <p className="v2-display text-[2.75rem] font-bold leading-[0.9] tracking-[-0.03em] text-black lg:text-[3.25rem]">{experience}</p>
-          <p className="v2-display mt-1.5 text-[0.9375rem] font-medium leading-tight">Years of experience</p>
+        <div data-card data-intro className="v2-frost absolute right-3 top-[max(24svh,9.75rem)] w-[6.25rem] p-3 text-center md:right-5 md:top-[51.5%] md:w-[7.2rem] md:p-3.5 lg:left-[20.9%] lg:right-auto lg:top-[80%] lg:w-[8.8rem] lg:p-5">
+          <p className="v2-display text-[2.5rem] font-bold leading-[0.9] tracking-[-0.03em] text-black md:text-[2.75rem] lg:text-[3.25rem]">{experience}</p>
+          <p className="v2-display mt-1.5 text-[0.875rem] font-medium leading-tight md:text-[0.9375rem]">Years of experience</p>
         </div>
 
-        {/* Traits, right of the headline. */}
-        <ul data-card data-intro className="v2-frost absolute left-3 top-[33%] v2-display flex flex-col gap-1.5 p-3 text-[0.875rem] font-medium md:left-5 lg:left-[66%] lg:top-[63%] lg:gap-2 lg:p-4 lg:text-[1rem]">
+        {/* Traits, right of the headline; on phones a two-column card just above it. */}
+        <ul data-card data-intro className="v2-frost absolute bottom-[calc(7svh+14.75rem)] left-3 v2-display grid grid-cols-[auto_auto] gap-x-4 gap-y-1.5 p-3 text-[0.875rem] font-medium md:bottom-auto md:left-5 md:top-[33%] md:flex md:flex-col md:gap-1.5 lg:left-[66%] lg:top-[63%] lg:gap-2 lg:p-4 lg:text-[1rem]">
           {traits.map(({ label, Icon }) => (
             <li key={label} className="flex items-center gap-2.5">
               <span className="grid size-6 place-items-center rounded bg-black text-white">
