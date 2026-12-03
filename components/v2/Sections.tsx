@@ -26,7 +26,7 @@ export function V2Services({ services }: { services: (Service & { includes: stri
         {services.map((s, i) => {
           const Icon = serviceIcons[i % serviceIcons.length];
           return (
-            <li key={s.title} className={`v2-glass flex flex-col rounded-xl p-6 md:p-8 ${i === 0 ? "!bg-[rgb(194_184_172/0.55)]" : ""}`}>
+            <li key={s.title} className="v2-glass flex flex-col rounded-xl p-6 md:p-8">
               <p className="v2-display flex items-center gap-3 text-[1.375rem] font-medium tracking-[-0.01em]">
                 <span className="grid size-9 place-items-center rounded-md bg-black text-white">
                   <Icon size={18} />

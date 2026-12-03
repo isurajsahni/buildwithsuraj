@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -13,9 +14,10 @@ export type TrackItem = { slug: string; title: string; summary: string; tags: st
 
 /**
  * The dark work section. It holds still while a row of tall project cards
- * slides left as you scroll down (and back as you scroll up).
+ * slides left as you scroll down (and back as you scroll up). The row ends
+ * with a card that opens the full work page.
  */
-export function WorkTrack({ items }: { items: TrackItem[] }) {
+export function WorkTrack({ items, total }: { items: TrackItem[]; total: string }) {
   const root = useRef<HTMLElement>(null);
   const row = useRef<HTMLUListElement>(null);
 
@@ -99,6 +101,26 @@ export function WorkTrack({ items }: { items: TrackItem[] }) {
               </a>
             </li>
           ))}
+          <li className="w-[min(82vw,22rem)] shrink-0 lg:w-[23.5rem]">
+            <Link
+              href="/work"
+              data-cursor="View all"
+              className="group flex h-full min-h-[24rem] flex-col justify-between rounded-xl bg-white p-6 text-black lg:p-7"
+            >
+              <span className="w-fit rounded-md bg-black px-2 py-1 font-mono text-[0.75rem] text-white">{total}</span>
+              <span>
+                <span className="v2-display block text-[clamp(2.25rem,3.2vw,2.75rem)] font-bold leading-[1] tracking-[-0.03em]">
+                  See all {total} projects
+                </span>
+                <span className="mt-4 block text-[0.9375rem] leading-[1.5] text-black/70">
+                  Stores, web apps and sites, with the stack and links for each.
+                </span>
+              </span>
+              <span className="grid size-12 place-items-center self-end rounded-full bg-black text-white transition-transform duration-500 group-hover:rotate-45">
+                <ArrowUpRight size={20} />
+              </span>
+            </Link>
+          </li>
         </ul>
       </div>
     </section>

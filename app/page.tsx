@@ -9,20 +9,8 @@ import { getProject, type Project } from "@/lib/projects";
 import { toTrackItem } from "@/lib/showcase";
 import { faq, highlights, journey, principles, services, site } from "@/lib/site";
 
-const trackSlugs = [
-  "aeo-audit",
-  "javiq",
-  "elite-manuals",
-  "gs-associates",
-  "canvas",
-  "vcs-immigration",
-  "taskflow",
-  "rightway",
-  "nar-seva-foundation",
-  "katyal-fitness",
-  "dinemate",
-  "nocturne-nft",
-];
+// The home row, in this order, followed by a card for the full work page.
+const trackSlugs = ["canvas", "gs-associates", "javiq", "elite-manuals", "vcs-immigration", "nocturne-nft"];
 
 const trackItems = trackSlugs
   .map((s) => getProject(s))
@@ -63,7 +51,7 @@ export default function HomePage() {
         items={journey}
         intro="From an internship in 2024 to front-end developer the same year, and now at Mutant X, with an MCA alongside. Here is how it went."
       />
-      <WorkTrack items={trackItems} />
+      <WorkTrack items={trackItems} total={highlights.projects} />
       <WhatYouGet />
       <V2Services services={services.map((s, i) => ({ ...s, includes: includes[i] ?? s.tools }))} />
       <V2Cta email={site.email} />

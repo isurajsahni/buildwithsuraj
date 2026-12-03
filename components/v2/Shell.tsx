@@ -175,7 +175,7 @@ export function V2Shell({ hero, children, footer }: { hero?: React.ReactNode; ch
 
             <div className="v2-glass v2-side-stats grid grid-cols-2 gap-3 p-3">
               {stats.map((s) => (
-                <div key={s.label} className="rounded-md bg-white/25 px-3 py-2.5 text-center">
+                <div key={s.label} className="flex flex-col items-center justify-center rounded-md bg-white/25 px-3 py-2.5 text-center">
                   <p className="v2-display text-[1.5rem] font-bold leading-none tracking-[-0.02em]">{s.value}</p>
                   <p className="v2-display mt-1 text-[0.75rem] font-medium leading-tight">{s.label}</p>
                 </div>
