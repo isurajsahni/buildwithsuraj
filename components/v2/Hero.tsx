@@ -178,9 +178,9 @@ export function V2Hero({ projects, experience }: { projects: string; experience:
           ))}
         </ul>
 
-        {/* Headline and actions. */}
+        {/* Headline and actions. Sized by height as well as width so it stays below the face on short screens. */}
         <div className="absolute bottom-[7svh] left-3 right-3 md:left-5 lg:bottom-[5svh] lg:left-[35.8%] lg:right-auto">
-          <h1 id="v2-title" className="text-[clamp(3rem,5.3vw,4.875rem)] font-bold leading-[1.02] tracking-[-0.025em] text-black">
+          <h1 id="v2-title" className="text-[clamp(3rem,min(4.6vw,7svh),4.25rem)] font-bold leading-[1.02] tracking-[-0.025em] text-black">
             {["Websites,", "Built to", "Perform."].map((l) => (
               <span key={l} data-hline data-intro className="block origin-left">
                 {l}
